@@ -21,11 +21,17 @@ export class ConstructionService {
 
   async toResponseDto(service: ConstructionServiceEntity, userId?: number): Promise<ConstructionResponseDto> {
     let isLiked = 0;
+    let isCreator = 0;
+
     if (userId) {
       const like = await this.likeRepository.findOne({ 
         where: { service: { id: service.id }, user: { id: userId } } 
       });
       if (like) isLiked = 1;
+
+      if (service.creator?.id === userId) {
+        isCreator = 1;
+      }
     }
 
     const likesCount = await this.likeRepository.count({ 
@@ -42,6 +48,7 @@ export class ConstructionService {
       videoUrl: service.videoUrl ?? null,
       likesCount: likesCount,
       creator_id: service.creator?.id ?? null, 
+      isCreator: isCreator,
       isLiked: isLiked,
       createdAt: service.createdAt,
       formationDate: service.formationDate ?? null,
@@ -102,12 +109,10 @@ export class ConstructionService {
     userId?: number
   ): Promise<ConstructionResponseDto> {
     
-    // Блокируем создание, если не переданы обязательные файлы
     if (!imageFile || !videoFile) {
       throw new BadRequestException(); 
     }
 
-    // 1. Создаем черновик без файлов, чтобы сгенерировался ID
     const newService = this.constructionRepository.create({
       title: createDto.title,
       status: 'draft',
@@ -115,11 +120,9 @@ export class ConstructionService {
     });
     let savedService = await this.constructionRepository.save(newService);
 
-    // 2. Загружаем файлы в Minio (они точно существуют, так как прошли проверку выше)
     const imageUrl = await this.minioService.uploadMedia(imageFile.buffer, imageFile.originalname, savedService.id, 'image');
     const videoUrl = await this.minioService.uploadMedia(videoFile.buffer, videoFile.originalname, savedService.id, 'video');
 
-    // 3. Сохраняем URL файлов в БД
     savedService.imageUrl = imageUrl;
     savedService.videoUrl = videoUrl;
     savedService = await this.constructionRepository.save(savedService);

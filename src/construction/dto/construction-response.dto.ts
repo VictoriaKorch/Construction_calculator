@@ -26,10 +26,13 @@ export class ConstructionResponseDto {
   likesCount: number;
 
   @ApiProperty({ example: 1, description: 'ID создателя из ER диаграммы' })
-  creator_id: number; // ID создателя из ER диаграммы
+  creator_id: number;
+
+  @ApiProperty({ example: 0, description: '1 - создатель текущий пользователь, 0 - нет' })
+  isCreator: number;
 
   @ApiProperty({ example: 0, description: '0 - не поставил лайк, 1 - поставил' })
-  isLiked: number;    // 0 - не поставил лайк, 1 - поставил
+  isLiked: number;
 
   @ApiProperty({ example: '2026-10-15T10:00:00.000Z' })
   createdAt: Date;
