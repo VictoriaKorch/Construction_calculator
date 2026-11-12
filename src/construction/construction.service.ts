@@ -174,7 +174,13 @@ export class ConstructionService {
       throw new ForbiddenException(); 
     }
 
-    await this.constructionRepository.softDelete(id);
+    // ИСПРАВЛЕНИЕ: Мягкое удаление SQL-запросом через TypeORM QueryBuilder 
+    // вместо .softDelete(), который требует колонку с датой.
+    await this.constructionRepository.createQueryBuilder()
+      .update(ConstructionServiceEntity)
+      .set({ status: 'deleted' })
+      .where("id = :id", { id })
+      .execute();
   }
 
   async handleLike(id: number, action: number, userId: number): Promise<void> {
