@@ -42,6 +42,7 @@ export class ConstructionService {
       id: service.id,
       title: service.title ?? null,
       description: service.description ?? null,
+      description_en: service.descriptionEn ?? null,
       price: service.price ?? null,
       area: service.area ?? null,
       imageUrl: service.imageUrl ?? null,
@@ -150,6 +151,7 @@ export class ConstructionService {
     }
 
     if (updateDto.description !== undefined) service.description = updateDto.description;
+    if (updateDto.description_en !== undefined) service.descriptionEn = updateDto.description_en;
     if (updateDto.price !== undefined) service.price = updateDto.price;
     if (updateDto.area !== undefined) service.area = updateDto.area;
     
@@ -174,8 +176,6 @@ export class ConstructionService {
       throw new ForbiddenException(); 
     }
 
-    // ИСПРАВЛЕНИЕ: Мягкое удаление SQL-запросом через TypeORM QueryBuilder 
-    // вместо .softDelete(), который требует колонку с датой.
     await this.constructionRepository.createQueryBuilder()
       .update(ConstructionServiceEntity)
       .set({ status: 'deleted' })

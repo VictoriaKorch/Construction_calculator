@@ -10,16 +10,23 @@ export class ConstructionResponseDto {
   @ApiProperty({ example: 'Выполнение расчетов и прокладка сетей', nullable: true })
   description: string | null;
 
+  @ApiProperty({
+    example: 'Twelve-story prefabricated panel apartment building with concrete slabs and four entrances',
+    nullable: true,
+    description: 'Краткое описание услуги на английском языке для CLIP-поиска',
+  })
+  description_en: string | null;
+
   @ApiProperty({ example: 150000, nullable: true })
   price: number | null;
 
   @ApiProperty({ example: 120, nullable: true })
   area: number | null;
 
-  @ApiProperty({ example: 'http://localhost:9000/construction-assets/image-1.jpg', nullable: true })
+  @ApiProperty({ example: 'image-1.jpg', nullable: true })
   imageUrl: string | null;
 
-  @ApiProperty({ example: 'http://localhost:9000/construction-assets/video-1.mp4', nullable: true })
+  @ApiProperty({ example: 'video-1.mp4', nullable: true })
   videoUrl: string | null;
 
   @ApiProperty({ example: 5, description: 'Количество лайков' })

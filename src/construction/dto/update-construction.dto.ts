@@ -13,6 +13,14 @@ export class UpdateConstructionDto {
   @IsString()
   description?: string;
 
+  @ApiProperty({
+    example: 'Modern twenty-five-story monolithic concrete residential skyscraper with underground parking',
+    required: false,
+  })
+  @IsOptional()
+  @IsString()
+  description_en?: string;
+
   @ApiProperty({ example: 150000, required: false })
   @IsOptional()
   @Type(() => Number)

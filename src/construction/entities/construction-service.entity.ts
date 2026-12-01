@@ -13,6 +13,9 @@ export class ConstructionServiceEntity {
   @Column({ name: 'description', type: 'text', nullable: true })
   description: string;
 
+  @Column({ name: 'description_en', type: 'varchar', length: 150, nullable: true })
+  descriptionEn: string | null;
+
   @Column({ name: 'price', type: 'int', nullable: true })
   price: number | null; 
 
